@@ -1,23 +1,23 @@
 feature,area,priority,original,clone,notes
 Auto-run with one-touch jump (tap length sets height),core gameplay,must,yes,yes,
 Automatic vault over small obstacles and enemies,core gameplay,must,yes,yes,
-Wall jump,core gameplay,must,yes,no,
-Mid-air spin to extend a jump,core gameplay,must,yes,no,
+Wall jump,core gameplay,must,yes,yes,
+Mid-air spin to extend a jump,core gameplay,must,yes,yes,
 Coins and stomping enemies for coins,core gameplay,must,yes,yes,
 Bubble rescue that sends the player back,core gameplay,must,yes,yes,original design needed for the look
 Course timer with fail state,core gameplay,must,yes,yes,
 Goal at the end of a course with height bonus,core gameplay,must,yes,yes,
-Course select with sequential unlock,world tour,must,yes,no,
-Three-tier colour coin challenge (5 per tier),world tour,must,yes,partial,tier 1 of 3 on course 1-1
-Results screen with best score,world tour,must,yes,partial,no best score yet: saving is M2
+Course select with sequential unlock,world tour,must,yes,yes,
+Three-tier colour coin challenge (5 per tier),world tour,must,yes,yes,
+Results screen with best score,world tour,must,yes,yes,
 Retry straight from the fail screen,world tour,must,yes,yes,
-Interactive tutorial,onboarding,must,yes,no,
-Save progress,account,must,yes,no,
+Interactive tutorial,onboarding,must,yes,partial,one hint line per course; no tutorial screen yet
+Save progress,account,must,yes,yes,this device only
 Pause blocks and direction blocks,core gameplay,should,yes,no,
 Growth and invincibility power-ups,core gameplay,should,yes,no,original items not mushrooms or stars
 Boss courses,world tour,should,yes,no,
 Easy mode with unlimited bubbles and time,world tour,should,yes,no,
-Themed environments with their own rules,world tour,should,yes,no,ghost-house looping and vertical towers
+Themed environments with their own rules,world tour,should,yes,partial,four themes with walls spin lifts and gears; no looping rooms
 Playable characters with different abilities,characters,should,yes,no,original characters only
 Free first world then one-time unlock,payments,should,yes,no,JPY 1200 in the original
 Restore purchase,payments,should,yes,no,required by app stores

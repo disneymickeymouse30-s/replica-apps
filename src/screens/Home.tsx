@@ -25,8 +25,7 @@ export function Home({ go }: { go: (hash: string) => void }) {
       <h1>ぽてぽてパグ</h1>
       <p>指1本で、おうちまでおさんぽダッシュ。</p>
       <div className="stack">
-        <button className="main" onClick={() => go('play-1-1')}>おさんぽに出る</button>
-        <button onClick={() => go('demo-1-1')}>お手本を見る</button>
+        <button className="main" onClick={() => go('courses')}>おさんぽに出る</button>
       </div>
       <small>試作版・名前は仮です</small>
     </main>

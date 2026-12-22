@@ -24,6 +24,19 @@ export const HOP_RANGE = 1.6;
 export const BOUNCE_HIGH = 19;
 export const BOUNCE_LOW = 13;
 
+export const KICK_V = 17; // 壁キック
+export const SLIDE_FALL = 4; // 壁をすべり落ちる速さの上限
+
+export const SPIN_TICKS = ticks(0.35);
+export const SPIN_LIFT = 3;
+export const SPIN_FALL = 2.5; // スピン中の落下速度の上限
+export const SPIN_CLEAR = 1.6; // 足もとにこれだけ余裕がなければ、スピンせず次のジャンプの予約にする
+
+export const LIFT_REACH = 0.35; // 動く足場は、これだけ低くても乗れたことにする
+
+export const GEAR_R = 0.7;
+export const GEAR_HIT = 0.58; // 見た目より少し小さくして、かすっても許す
+
 export const ENEMY_SPEED = 1.2;
 export const ENEMY_HALF_W = 0.4;
 export const ENEMY_H = 0.7;

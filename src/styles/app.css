@@ -21,9 +21,13 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .hud .low { color: var(--medal); }
 .hud em { font-style: normal; font-size: var(--t-small); }
 .paws { display: inline-flex; gap: var(--s1); }
-.paws svg { width: 1.2em; height: 1.2em; fill: var(--medal-empty); }
-.paws svg.on { fill: var(--medal); }
+.paws svg, .tier svg { width: 1.2em; height: 1.2em; fill: var(--medal-empty); flex: none; }
+svg .pad { fill: var(--paper); }
+svg.on.t1 { fill: var(--tier-1); }
+svg.on.t2 { fill: var(--tier-2); }
+svg.on.t3 { fill: var(--tier-3); }
 .hint { position: absolute; inset: 22% var(--s4) auto; text-align: center; font-weight: 700; font-size: var(--t-hud); pointer-events: none; animation: fade 5s forwards; }
+.hint.mine, .hint.clock { color: var(--paper); }
 @keyframes fade { 0%, 80% { opacity: 1; } to { opacity: 0; } }
 .count { position: absolute; inset: 0; display: grid; place-items: center; font: 800 var(--t-count)/1 var(--font); background: var(--veil); color: var(--paper); }
 .veil { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s4); background: var(--veil); overflow: auto; }
@@ -35,3 +39,23 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .card .total { font-size: var(--t-hud); font-weight: 700; padding-top: var(--s2); border-top: 2px dashed var(--paper-shade); }
 @media (min-width: 700px) { .hud button { order: 9; } }
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+
+.courses { height: 100%; overflow: auto; padding: max(var(--s5), env(safe-area-inset-top)) var(--s4) var(--s6); background: linear-gradient(var(--sky-top), var(--sky-bottom)); }
+.courses header { max-width: 1000px; margin: 0 auto var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.courses h1 { font-size: var(--t-title); }
+.courses ul { list-style: none; padding: 0; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s4); }
+.courses li { background: var(--paper); border-radius: var(--r-card); padding: var(--s4); display: flex; flex-direction: column; gap: var(--s3); }
+.courses li.locked { background: var(--paper-shade); }
+.courses h2 { font-size: var(--t-hud); line-height: 1.3; }
+.courses li p { font-size: var(--t-small); color: var(--ink-soft); }
+.courses fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+.courses legend { font-size: var(--t-small); padding-bottom: var(--s1); }
+.tier { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s1); padding: var(--s2) 0; border-radius: var(--s4); border: 2px solid var(--paper-shade); font-size: var(--t-small); line-height: 1.3; cursor: pointer; }
+.tier svg { width: 28px; height: 28px; }
+.tier input { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
+.tier:has(:checked) { border-color: var(--brand); background: var(--sky-bottom); }
+.tier:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tier:has(:disabled) { opacity: .6; cursor: default; }
+.row { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s2); }
+.row button { padding-inline: var(--s2); }
+.courses footer { max-width: 1000px; margin: var(--s5) auto 0; text-align: center; font-size: var(--t-small); display: grid; gap: var(--s2); justify-items: center; }

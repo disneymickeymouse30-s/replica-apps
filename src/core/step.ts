@@ -1,9 +1,9 @@
 import * as K from './constants.ts';
-import { BISCUIT, BRAMBLE, EMPTY, PLANK, SOLID, tileAt, type Course } from './course.ts';
+import { BISCUIT, BRAMBLE, EMPTY, moverAt, PLANK, SOLID, tileAt, type Course } from './course.ts';
 
 export interface Enemy { x: number; y: number; dir: number; alive: boolean }
 export type GameEvent =
-  | { type: 'jump' | 'land' | 'climb' | 'hop' | 'float' | 'drop' }
+  | { type: 'jump' | 'land' | 'kick' | 'spin' | 'climb' | 'hop' | 'float' | 'drop' }
   | { type: 'biscuit' | 'medal' | 'hurt'; x: number; y: number }
   | { type: 'stomp'; x: number; y: number; gain: number };
 
@@ -12,7 +12,12 @@ export interface State {
   phase: 'run' | 'cleared' | 'failed';
   failReason: 'time' | 'hurt' | null;
   x: number; y: number; vy: number;
+  dir: number; // 1 = 右。壁キックで反転し、着地すると右に戻る
   grounded: boolean;
+  lift: number; // 乗っている動く足場の番号。なければ -1
+  wall: number; // 壁に触れてから壁キックできる残り時間
+  spin: number; // スピンの残り時間
+  spun: boolean; // この滞空でもうスピンしたか
   down: boolean;
   rising: boolean; // 押し続けて高く跳んでいる途中
   coyote: number; buffer: number;
@@ -33,7 +38,7 @@ export interface State {
 
 export function newState(c: Course): State {
   return {
-    tick: 0, phase: 'run', failReason: null, x: 2, y: 3, vy: 0, grounded: true, down: false,
+    tick: 0, phase: 'run', failReason: null, x: 2, y: 3, vy: 0, dir: 1, grounded: true, lift: -1, wall: 0, spin: 0, spun: false, down: false,
     rising: false, coyote: 0, buffer: 0, climbTo: null, hop: -1, combo: 0, invuln: 0,
     balloons: K.START_BALLOONS, float: null, safeX: 2, safeY: 3, biscuits: 0, taken: new Set(),
     medals: c.medals.map(() => false),
@@ -77,9 +82,13 @@ export function step(s: State, down: boolean, c: Course): void {
   else if (s.buffer > 0) s.buffer--;
   if (s.invuln > 0) s.invuln--;
   s.coyote = s.grounded ? K.COYOTE : Math.max(0, s.coyote - 1);
+  if (s.wall > 0) s.wall--;
+  if (s.spin > 0) s.spin--;
   if (!down) s.rising = false;
 
   if (s.buffer > 0 && (s.coyote > 0 || s.hop >= 0 || s.climbTo !== null)) jump(s, down);
+  else if (s.buffer > 0 && s.wall > 0) kick(s, down);
+  else if (pressed && !s.spun && !s.grounded && roomToSpin(s, c)) spin(s);
   else if (s.grounded) tryHop(s);
 
   moveX(s, c);
@@ -99,10 +108,42 @@ function jump(s: State, down: boolean) {
   s.rising = down;
   s.grounded = false;
   s.climbTo = null;
-  s.hop = -1;
-  s.buffer = s.coyote = 0;
+  s.hop = s.lift = -1;
+  s.buffer = s.coyote = s.wall = 0;
   s.events.push({ type: 'jump' });
 }
+
+function kick(s: State, down: boolean) {
+  s.vy = K.KICK_V;
+  s.dir = -s.dir;
+  s.rising = down;
+  s.spun = false;
+  s.buffer = s.wall = s.spin = 0;
+  s.events.push({ type: 'kick' });
+}
+
+function spin(s: State) {
+  s.spin = K.SPIN_TICKS;
+  s.spun = true;
+  s.vy = Math.max(s.vy, K.SPIN_LIFT);
+  s.events.push({ type: 'spin' });
+}
+
+/** すぐ着地する、または壁に触れる時は、スピンではなく次の動作の予約として扱う */
+function roomToSpin(s: State, c: Course): boolean {
+  const ahead = s.x + s.dir * (K.HALF_W + K.RUN_SPEED * 0.1);
+  if (solid(c, Math.floor(ahead), Math.floor(s.y + 0.3))) return false;
+  if (s.vy > 0) return true;
+  for (let y = Math.floor(s.y); y >= Math.floor(s.y - K.SPIN_CLEAR); y--)
+    for (const x of [s.x, ahead]) if (floorLike(tileAt(c, Math.floor(x), y))) return false;
+  return !c.movers.some((m) => {
+    if (m.kind !== 'lift') return false;
+    const p = moverAt(m, s.tick);
+    return ahead > p.x && s.x < p.x + m.w && p.y <= s.y && s.y - p.y < K.SPIN_CLEAR;
+  });
+}
+
+const airborneReset = { hop: -1, combo: 0, dir: 1, spin: 0, spun: false, wall: 0 };
 
 function tryHop(s: State) {
   const i = s.enemies.findIndex(
@@ -117,21 +158,26 @@ function tryHop(s: State) {
 }
 
 function moveX(s: State, c: Course) {
-  s.x += K.RUN_SPEED * K.DT;
-  const tx = Math.floor(s.x + K.HALF_W);
+  s.x = Math.max(K.HALF_W, s.x + s.dir * K.RUN_SPEED * K.DT);
+  const tx = Math.floor(s.x + s.dir * K.HALF_W);
   const feet = Math.floor(s.y + 0.001);
   const head = Math.floor(s.y + K.HEIGHT - 0.02);
   let hit = false;
   for (let y = feet; y <= head; y++) hit ||= solid(c, tx, y);
   if (!hit) return;
-  s.x = tx - K.HALF_W - 1e-6;
+  s.x = s.dir > 0 ? tx - K.HALF_W - 1e-6 : tx + 1 + K.HALF_W + 1e-6;
   if (s.climbTo !== null) return;
   // 1段の段差、または空中であと少し届かない縁は自動で登る
   const top = feet + 1;
   const reachable = s.grounded || (s.vy <= 2 && top - s.y <= K.LEDGE_REACH);
   if (reachable && solid(c, tx, feet) && !solid(c, tx, top) && !solid(c, Math.floor(s.x), top)) {
     s.climbTo = top;
+    s.wall = 0;
     s.events.push({ type: 'climb' });
+  } else if (!s.grounded) {
+    s.wall = K.COYOTE;
+    s.spin = 0;
+    s.vy = Math.max(s.vy, -K.SLIDE_FALL);
   }
 }
 
@@ -142,14 +188,13 @@ function moveY(s: State, c: Course) {
     if (s.y >= s.climbTo) {
       s.y = s.climbTo;
       s.climbTo = null;
-      s.hop = -1;
-      s.combo = 0;
+      Object.assign(s, airborneReset);
       s.grounded = true;
     }
     return;
   }
   const g = s.vy > 0 ? (s.rising || s.hop >= 0 ? K.G_HOLD : K.G_CUT) : K.G_FALL;
-  s.vy = Math.max(s.vy - g * K.DT, -K.MAX_FALL);
+  s.vy = Math.max(s.vy - g * K.DT, s.spin > 0 ? -K.SPIN_FALL : -K.MAX_FALL);
   const prev = s.y;
   s.y += s.vy * K.DT;
   const wasGrounded = s.grounded;
@@ -157,6 +202,10 @@ function moveY(s: State, c: Course) {
   const x0 = Math.floor(s.x - K.HALF_W + 0.05);
   const x1 = Math.floor(s.x + K.HALF_W - 0.05);
   if (s.vy <= 0) {
+    if (landOnLift(s, c, prev)) {
+      if (!wasGrounded) s.events.push({ type: 'land' });
+      return;
+    }
     const ty = Math.floor(s.y);
     const top = ty + 1;
     if (prev < top) return;
@@ -165,8 +214,7 @@ function moveY(s: State, c: Course) {
       s.y = top;
       s.vy = 0;
       s.grounded = true;
-      s.hop = -1;
-      s.combo = 0;
+      Object.assign(s, airborneReset);
       if (!wasGrounded) s.events.push({ type: 'land' });
       return;
     }
@@ -179,6 +227,27 @@ function moveY(s: State, c: Course) {
       return;
     }
   }
+}
+
+function landOnLift(s: State, c: Course, prev: number): boolean {
+  const riding = s.lift;
+  s.lift = -1;
+  for (let i = 0; i < c.movers.length; i++) {
+    const m = c.movers[i];
+    if (m.kind !== 'lift') continue;
+    const now = moverAt(m, s.tick);
+    const was = moverAt(m, s.tick - 1);
+    if (s.x + K.HALF_W < now.x || s.x - K.HALF_W > now.x + m.w) continue;
+    if (riding !== i && (prev < was.y - K.LIFT_REACH || s.y > now.y)) continue;
+    s.y = now.y;
+    s.x += now.x - was.x;
+    s.vy = 0;
+    s.grounded = true;
+    Object.assign(s, airborneReset);
+    s.lift = i;
+    return true;
+  }
+  return false;
 }
 
 function collect(s: State, c: Course) {
@@ -228,6 +297,8 @@ function touchEnemies(s: State) {
       s.vy = s.down ? K.BOUNCE_HIGH : K.BOUNCE_LOW;
       s.rising = true;
       s.hop = -1;
+      s.spin = 0;
+      s.spun = false;
     } else if (s.invuln === 0 && s.hop < 0) {
       hurt(s);
       return;
@@ -241,6 +312,13 @@ function touchHazards(s: State, c: Course) {
   const y = Math.floor(s.y + 0.15);
   for (const dx of [-0.2, 0.2])
     if (tileAt(c, Math.floor(s.x + dx), y) === BRAMBLE && s.y - y < 0.6) return hurt(s);
+  for (const m of c.movers) {
+    if (m.kind !== 'gear') continue;
+    const p = moverAt(m, s.tick);
+    const gx = Math.max(s.x - K.HALF_W, Math.min(p.x, s.x + K.HALF_W)) - p.x;
+    const gy = Math.max(s.y, Math.min(p.y, s.y + K.HEIGHT)) - p.y;
+    if (gx * gx + gy * gy < K.GEAR_HIT * K.GEAR_HIT) return hurt(s);
+  }
 }
 
 function hurt(s: State) {
@@ -253,7 +331,7 @@ function hurt(s: State) {
   s.balloons--;
   s.biscuits = Math.max(0, s.biscuits - K.HURT_COST);
   s.float = { fromX: s.x, fromY: Math.max(s.y, 0), t: 0 };
-  Object.assign(s, { vy: 0, grounded: false, rising: false, hop: -1, climbTo: null, combo: 0, buffer: 0, coyote: 0 });
+  Object.assign(s, { vy: 0, grounded: false, rising: false, climbTo: null, buffer: 0, coyote: 0, lift: -1, ...airborneReset });
   s.events.push({ type: 'float' });
 }
 
@@ -272,7 +350,7 @@ function moveFloat(s: State, pressed: boolean) {
 }
 
 function rememberSafe(s: State, c: Course) {
-  if (!s.grounded) return;
+  if (!s.grounded || s.lift >= 0) return;
   const x = Math.floor(s.x);
   for (let i = -1; i <= 4; i++) {
     if (!floorLike(tileAt(c, x + i, s.y - 1))) return;
