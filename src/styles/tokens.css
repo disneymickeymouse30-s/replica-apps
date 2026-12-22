@@ -1,0 +1,10 @@
+/* 仮のデザイン値。/replica-design で確定する */
+:root {
+  --ink: #4a2f38; --ink-soft: #76565f; --paper: #fffaf0; --paper-shade: #f7e3cc;
+  --brand: #1f6b78; --brand-ink: #ffffff; --medal: #b8385f; --medal-empty: #e6cfc4;
+  --sky-top: #ffc9a8; --sky-bottom: #fff1d6; --veil: rgb(74 47 56 / 45%); --focus: #7a1f43;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --r-pill: 999px; --r-card: 28px; --tap: 48px; --card: 340px; --hero: 260px;
+  --t-small: 14px; --t-body: 17px; --t-hud: 20px; --t-title: 28px; --t-hero: 44px; --t-count: 96px;
+  --font: 'Hiragino Maru Gothic ProN', 'Arial Rounded MT Bold', 'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+}

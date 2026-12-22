@@ -9,7 +9,7 @@ create table players (
 );
 
 -- 主キーは (user_id, course_id)。1人1コース1行をDBで保証し、user_id の索引も兼ねる。
--- コース定義はアプリ同梱の JSON が正なので、courses テーブルは作らない。
+-- コース定義はアプリ同梱のデータが正なので、courses テーブルは作らない。
 create table course_progress (
   user_id uuid not null references players(id) on delete cascade,
   course_id text not null check (course_id ~ '^[0-9]{1,2}-[0-9]{1,2}$'),

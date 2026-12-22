@@ -1,16 +1,16 @@
 feature,area,priority,original,clone,notes
-Auto-run with one-touch jump (tap length sets height),core gameplay,must,yes,no,
-Automatic vault over small obstacles and enemies,core gameplay,must,yes,no,
+Auto-run with one-touch jump (tap length sets height),core gameplay,must,yes,yes,
+Automatic vault over small obstacles and enemies,core gameplay,must,yes,yes,
 Wall jump,core gameplay,must,yes,no,
 Mid-air spin to extend a jump,core gameplay,must,yes,no,
-Coins and stomping enemies for coins,core gameplay,must,yes,no,
-Bubble rescue that sends the player back,core gameplay,must,yes,no,original design needed for the look
-Course timer with fail state,core gameplay,must,yes,no,
-Goal at the end of a course with height bonus,core gameplay,must,yes,no,
+Coins and stomping enemies for coins,core gameplay,must,yes,yes,
+Bubble rescue that sends the player back,core gameplay,must,yes,yes,original design needed for the look
+Course timer with fail state,core gameplay,must,yes,yes,
+Goal at the end of a course with height bonus,core gameplay,must,yes,yes,
 Course select with sequential unlock,world tour,must,yes,no,
-Three-tier colour coin challenge (5 per tier),world tour,must,yes,no,
-Results screen with best score,world tour,must,yes,no,
-Retry straight from the fail screen,world tour,must,yes,no,
+Three-tier colour coin challenge (5 per tier),world tour,must,yes,partial,tier 1 of 3 on course 1-1
+Results screen with best score,world tour,must,yes,partial,no best score yet: saving is M2
+Retry straight from the fail screen,world tour,must,yes,yes,
 Interactive tutorial,onboarding,must,yes,no,
 Save progress,account,must,yes,no,
 Pause blocks and direction blocks,core gameplay,should,yes,no,
