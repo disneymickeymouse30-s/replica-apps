@@ -65,3 +65,4 @@ svg.on.t3 { fill: var(--tier-3); }
 .row { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s2); }
 .row button { padding-inline: var(--s2); }
 .courses footer { max-width: 1000px; margin: var(--s5) auto 0; text-align: center; font-size: var(--t-small); display: grid; gap: var(--s2); justify-items: center; }
+h1, h2, p { text-wrap: balance; word-break: auto-phrase; }

@@ -31,7 +31,7 @@ export function Home({ go }: { go: (hash: string) => void }) {
         <button className="main" onClick={() => go(settings().practiced || load().courses['1-1'] ? 'courses' : 'practice')}>おさんぽに出る</button>
         <SoundToggles />
       </div>
-      <small>試作版・名前は仮です</small>
+      <small>試作版・ゲーム名は仮です</small>
     </main>
   );
 }
