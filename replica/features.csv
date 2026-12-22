@@ -1,0 +1,47 @@
+feature,area,priority,original,clone,notes
+Auto-run with one-touch jump (tap length sets height),core gameplay,must,yes,no,
+Automatic vault over small obstacles and enemies,core gameplay,must,yes,no,
+Wall jump,core gameplay,must,yes,no,
+Mid-air spin to extend a jump,core gameplay,must,yes,no,
+Coins and stomping enemies for coins,core gameplay,must,yes,no,
+Bubble rescue that sends the player back,core gameplay,must,yes,no,original design needed for the look
+Course timer with fail state,core gameplay,must,yes,no,
+Goal at the end of a course with height bonus,core gameplay,must,yes,no,
+Course select with sequential unlock,world tour,must,yes,no,
+Three-tier colour coin challenge (5 per tier),world tour,must,yes,no,
+Results screen with best score,world tour,must,yes,no,
+Retry straight from the fail screen,world tour,must,yes,no,
+Interactive tutorial,onboarding,must,yes,no,
+Save progress,account,must,yes,no,
+Pause blocks and direction blocks,core gameplay,should,yes,no,
+Growth and invincibility power-ups,core gameplay,should,yes,no,original items not mushrooms or stars
+Boss courses,world tour,should,yes,no,
+Easy mode with unlimited bubbles and time,world tour,should,yes,no,
+Themed environments with their own rules,world tour,should,yes,no,ghost-house looping and vertical towers
+Playable characters with different abilities,characters,should,yes,no,original characters only
+Free first world then one-time unlock,payments,should,yes,no,JPY 1200 in the original
+Restore purchase,payments,should,yes,no,required by app stores
+Ten short courses in a row (Remix 10),remix,should,yes,no,
+Continue to the next course after failing in remix,remix,should,yes,no,
+Ghost race against another player's run,rally,should,yes,no,
+Style moves fill a coin rush meter,rally,should,yes,no,
+Account link and cloud save,account,should,yes,no,
+Sound and music,audio,should,yes,no,original audio only
+Rally tickets as entry currency,economy,could,yes,no,
+Wait timer between remix runs for free players,economy,could,yes,no,common complaint risk
+Random bonus game rewards,remix,could,yes,no,
+Bonus world unlocked by missions,world tour,could,yes,no,9 courses in the original
+Build and decorate a town with coins,town,could,yes,no,100+ items in the original
+Residents won in races unlock shop items,town,could,yes,no,
+Expand the town with new areas,town,could,yes,no,
+Friends list with player records,social,could,yes,no,
+Friendly race with no stakes,social,could,yes,no,
+Achievements,social,could,yes,no,Game Center in the original
+Limited-time events and missions,live ops,could,yes,no,
+Play with the device's own music,audio,could,yes,no,
+Multiple languages,platform,could,yes,no,11 in the App Store listing
+Nintendo characters names art and music,content,could,yes,skip,owned by Nintendo
+Original course layouts and story,content,could,yes,skip,owned by Nintendo so design new ones
+Nintendo Account and My Nintendo rewards,integrations,could,yes,skip,Nintendo's private services
+Existing player base and ghost data,network,could,yes,skip,start with bots and own recordings
+Cross-promotion events with Nintendo games,live ops,could,yes,skip,partner content
