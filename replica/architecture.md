@@ -19,12 +19,14 @@ Scope: 1ワールド4コース + 3段階の色コイン
 | コース | TypeScriptの組み立て記述（アプリに同梱） | 4コースならDBもCMSも不要。地形を左から順に書けて、手描きの文字地図より直しやすい |
 | 保存 | localStorage | 登録なしですぐ遊べる |
 | テスト | Vitest + Playwright | ゲーム処理は画面なしで高速に検証、画面操作は実ブラウザで確認 |
-| オフライン | Service Worker（自作 `public/sw.js`、約40行） | 本家への不満になりやすい常時接続を不要にする |
-| hosting | Vercel（静的配信） | 静的なので他社へも移しやすい |
+| オフライン | Service Worker（自作 `game/public/sw.js`、約40行） | 本家への不満になりやすい常時接続を不要にする |
+| hosting | GitHub Pages（ブランチの一番上を公開） | 無料。静的なので他社へも移しやすい |
 | database / auth（M4、任意） | Supabase（Postgres + メールリンク） | 端末間の引き継ぎが必要になった時だけ追加 |
 | payments / email / jobs | なし | 今回の範囲にない |
 
 ## Code structure
+
+ソースは `game/`。リポジトリの一番上の `index.html`、`sw.js`、`manifest.webmanifest`、`icon-*.png` は `npm run release` が作る公開用ファイルなので、直接編集しない。
 
 ```
 src/core/      ゲーム処理。DOM、時刻、乱数を使わない純粋なTypeScript
@@ -107,7 +109,7 @@ React は1フレームごとに再描画しない。HUDの数値はゲーム側�
 | 1-3 | ふわふわ雲海 | 空中で調整する | スピン、動く足場 | 約50秒 / 80秒 |
 | 1-4 | カチコチ時計塔 | 全部の組み合わせ | 周期的に動く障害物 | 約40秒 / 90秒 |
 
-形式は `src/core/course.ts` の `Course`。`CourseBuilder` で左から地形を足し、段階ごとの5枚は `.medal(段階, 位置, 高さ)` で置く。
+形式は `game/src/core/course.ts` の `Course`。`CourseBuilder` で左から地形を足し、段階ごとの5枚は `.medal(段階, 位置, 高さ)` で置く。
 3段階とも地形は共通で、メダルの場所だけが変わる。
 
 コース検査（CIで実行）: 形式、色コインが各5枚、ゴールが1つ、`version` の確認。

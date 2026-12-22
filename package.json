@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "solve": "node tools/solve.ts"
+    "solve": "node game/tools/solve.ts",
+    "release": "npm test && npm run build && cp dist/* ."
   },
   "dependencies": {
     "react": "^19.3.1",

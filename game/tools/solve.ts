@@ -78,5 +78,5 @@ if (id) {
   await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, worker));
   if (failed) process.exit(1);
   const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
-  writeFileSync('src/courses/replays.json', JSON.stringify(sorted) + '\n');
+  writeFileSync(new URL('../src/courses/replays.json', import.meta.url), JSON.stringify(sorted) + '\n');
 }
