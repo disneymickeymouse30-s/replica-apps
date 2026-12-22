@@ -15,7 +15,7 @@ const build = new CourseBuilder()
 export const PRACTICE: CourseInfo = {
   id: 'practice', name: 'れんしゅう', hint: '', build,
   tips: [
-    [0, 'パグは自動で走るよ。穴の手前でタップ！'],
+    [0, 'さきちは自動で走るよ。穴の手前でタップ！'],
     [30, '高い段は、長く押して大きくジャンプ'],
     [59, '小さな敵は、自動で飛び越えるよ'],
     [83, '壁にくっついたらタップ。反対へ跳んで登ろう'],

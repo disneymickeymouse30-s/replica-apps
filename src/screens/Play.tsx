@@ -142,14 +142,14 @@ export function Play({ info, tier, demo, go }: { info: CourseInfo; tier: Tier; d
       {shown === 'count' && <div className="count" role="status">{count}</div>}
       {shown === 'paused' && (
         <Overlay label="一時停止中" main="つづける" onMain={resume} others={[['最初から走る', retry], toList]}>
-          <h2>ひとやすみ中</h2>
+          <h2>さきち、ひとやすみ中</h2>
           <SoundToggles />
         </Overlay>
       )}
       {shown === 'end' && end && (practice ? (
         <Overlay label="練習おわり" main="コースへ行く" onMain={list} others={[['もう1回練習', retry]]}>
           <h2>練習おわり！</h2>
-          <p>これでもう、どこでも走れるね。</p>
+          <p>これでさきちと、どこでも走れるね。</p>
         </Overlay>
       ) : cleared ? (
         <Overlay label="結果"
@@ -157,7 +157,7 @@ export function Play({ info, tier, demo, go }: { info: CourseInfo; tier: Tier; d
             : full && nextTier ? { main: `${TIER_NAME[nextTier]}メダルに挑戦`, onMain: () => go(`play-${info.id}-${nextTier}`), others: [again, ...toNext, toList] }
             : full && next ? { main: toNext[0][0], onMain: toNext[0][1], others: [again, toList] }
             : { main: again[0], onMain: retry, others: [...toNext, toList] })}>
-          <h2>おうちに着いた！</h2>
+          <h2>さきち、おうちに着いた！</h2>
           <Paws got={end.medals} tier={tier} />
           <p>{full ? `${TIER_NAME[tier]}メダルを全部見つけたね。` : `${TIER_NAME[tier]}メダルはあと${end.medals.length - medalCount(end)}枚。`}</p>
           <dl>
