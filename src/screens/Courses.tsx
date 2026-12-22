@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { TIERS, type Tier } from '../core/course.ts';
 import { COURSES, type CourseInfo } from '../courses/index.ts';
 import { allOpen, canStore, isOpen, load, maxTier, openAll } from '../progress/save.ts';
-import { MedalIcon, TIER_NAME } from './ui.tsx';
+import { MedalIcon, SoundToggles, TIER_NAME } from './ui.tsx';
 
 type Go = (hash: string) => void;
 
@@ -49,10 +49,14 @@ export function Courses({ go }: { go: Go }) {
     <main className="courses">
       <header>
         <h1>どこを走る？</h1>
-        <button onClick={() => go('')}>タイトルへ</button>
+        <div className="toggles">
+          <button onClick={() => go('practice')}>れんしゅう</button>
+          <button onClick={() => go('')}>タイトルへ</button>
+        </div>
       </header>
       <ul>{COURSES.map((c) => <Card key={c.id} info={c} go={go} />)}</ul>
       <footer>
+        <SoundToggles />
         <p>1回の走りでメダルを5枚集めてゴールすると、次の色がひらくよ。</p>
         {!canStore() && <p role="status">この端末には記録が保存されません。</p>}
         {allOpen() ? <p role="status">テスト用に全部ひらいています（読み込み直すと戻ります）</p>

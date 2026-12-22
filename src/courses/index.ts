@@ -4,7 +4,7 @@ import { course12 } from './1-2.ts';
 import { course13 } from './1-3.ts';
 import { course14 } from './1-4.ts';
 
-export interface CourseInfo { id: string; name: string; hint: string; build: (tier: Tier) => Course }
+export interface CourseInfo { id: string; name: string; hint: string; build: (tier: Tier) => Course; tips?: [x: number, text: string][] }
 
 export const COURSES: CourseInfo[] = [
   { id: '1-1', name: 'さんぽ野原', hint: 'タップでジャンプ、長く押すと高く跳ぶよ', build: course11 },

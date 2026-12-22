@@ -26,6 +26,12 @@ svg .pad { fill: var(--paper); }
 svg.on.t1 { fill: var(--tier-1); }
 svg.on.t2 { fill: var(--tier-2); }
 svg.on.t3 { fill: var(--tier-3); }
+.hud .skip { width: auto; margin-left: 0; padding: 0 var(--s4); }
+.tip { position: absolute; top: 20%; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 2 * var(--s4)); padding: var(--s3) var(--s5); border-radius: var(--r-card); background: var(--paper); box-shadow: 0 0 0 2px var(--paper-shade); text-align: center; font-weight: 700; line-height: 1.4; text-wrap: balance; word-break: auto-phrase; pointer-events: none; }
+.toggles { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+.toggles button { padding-inline: var(--s4); }
+.toggles [role=switch] { font-size: var(--t-small); background: var(--paper); box-shadow: inset 0 0 0 2px var(--brand); }
+.toggles [aria-checked=false] { background: var(--paper-shade); box-shadow: none; }
 .hint { position: absolute; inset: 22% var(--s4) auto; text-align: center; font-weight: 700; font-size: var(--t-hud); pointer-events: none; animation: fade 5s forwards; }
 .hint.mine, .hint.clock { color: var(--paper); }
 @keyframes fade { 0%, 80% { opacity: 1; } to { opacity: 0; } }
@@ -37,7 +43,7 @@ svg.on.t3 { fill: var(--tier-3); }
 .card dl { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s4); text-align: left; }
 .card dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .card .total { font-size: var(--t-hud); font-weight: 700; padding-top: var(--s2); border-top: 2px dashed var(--paper-shade); }
-@media (min-width: 700px) { .hud button { order: 9; } }
+@media (min-width: 700px) { .hud > button:not(.skip) { order: 9; } }
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 
 .courses { height: 100%; overflow: auto; padding: max(var(--s5), env(safe-area-inset-top)) var(--s4) var(--s6); background: linear-gradient(var(--sky-top), var(--sky-bottom)); }

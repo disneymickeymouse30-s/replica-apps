@@ -6,6 +6,9 @@ import { availableParallelism } from 'node:os';
 import { TIERS, type Course, type Tier } from '../src/core/course.ts';
 import { cloneState, medalCount, newState, score, step, type State } from '../src/core/step.ts';
 import { COURSES } from '../src/courses/index.ts';
+import { PRACTICE } from '../src/courses/practice.ts';
+
+const ALL = [...COURSES, PRACTICE];
 
 const WIDTHS = [700, 5000]; // 見つからなければ候補を増やす
 interface Node { s: State; path: Node | null; down: boolean; presses: number }
@@ -49,7 +52,7 @@ function solve(c: Course, hold: number, width: number): Found | { stuck: number;
 
 const [id, tierArg, child] = process.argv.slice(2);
 if (id) {
-  const c = COURSES.find((x) => x.id === id)!.build(Number(tierArg) as Tier);
+  const c = ALL.find((x) => x.id === id)!.build(Number(tierArg) as Tier);
   // まず0.1秒刻みの大ざっぱな操作で探し、だめなら0.05秒刻み
   let hold = 12;
   let r = solve(c, hold, WIDTHS[0]);
@@ -58,7 +61,8 @@ if (id) {
   if (child) process.send!({ version: c.version, hold, ...r });
   else console.log({ hold, ...r, toggles: undefined });
 } else {
-  const jobs = COURSES.flatMap((x) => TIERS.map((t) => [x.id, t] as const));
+  const jobs: [string, Tier][] = COURSES.flatMap((x) => TIERS.map((t): [string, Tier] => [x.id, t]));
+  jobs.push(['practice', 1]);
   const out: Record<string, { version: number; toggles: number[] }> = {};
   let failed = 0;
   const worker = async () => {

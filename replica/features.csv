@@ -11,7 +11,7 @@ Course select with sequential unlock,world tour,must,yes,yes,
 Three-tier colour coin challenge (5 per tier),world tour,must,yes,yes,
 Results screen with best score,world tour,must,yes,yes,
 Retry straight from the fail screen,world tour,must,yes,yes,
-Interactive tutorial,onboarding,must,yes,partial,one hint line per course; no tutorial screen yet
+Interactive tutorial,onboarding,must,yes,yes,
 Save progress,account,must,yes,yes,this device only
 Pause blocks and direction blocks,core gameplay,should,yes,no,
 Growth and invincibility power-ups,core gameplay,should,yes,no,original items not mushrooms or stars
@@ -26,7 +26,7 @@ Continue to the next course after failing in remix,remix,should,yes,no,
 Ghost race against another player's run,rally,should,yes,no,
 Style moves fill a coin rush meter,rally,should,yes,no,
 Account link and cloud save,account,should,yes,no,
-Sound and music,audio,should,yes,no,original audio only
+Sound and music,audio,should,yes,yes,original synthesised tunes and effects
 Rally tickets as entry currency,economy,could,yes,no,
 Wait timer between remix runs for free players,economy,could,yes,no,common complaint risk
 Random bonus game rewards,remix,could,yes,no,

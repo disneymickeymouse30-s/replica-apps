@@ -4,7 +4,7 @@ import { CourseBuilder } from '../core/course.ts';
 export const course13 = new CourseBuilder()
   .ground(20).biscuits(9, 0, 5)
   .gap(4).arc(0, [2, 3, 3, 2]).ground(12)
-  // ここからスピンがないと届かない幅
+  // 普通のジャンプではぎりぎり、次の幅7はスピンがないと届かない
   .gap(6).arc(0, [2, 3, 4, 4, 3, 2]).medal(3, 3, 4).ground(12).medal(1, 6, 4)
   .gap(7).medal(2, 3, 4).ground(12).biscuits(4, 0, 4)
   // 上下する足場

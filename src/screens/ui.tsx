@@ -1,3 +1,5 @@
+import { refreshAudio, sfx } from '../audio/audio.ts';
+import { change, settings } from '../progress/settings.ts';
 import type { Tier } from '../core/course.ts';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -24,6 +26,25 @@ export function Paws({ got, tier }: { got: boolean[]; tier: Tier }) {
     <span className="paws" role="img" aria-label={`${TIER_NAME[tier]}メダル ${got.length}枚中${got.filter(Boolean).length}枚`}>
       {got.map((on, i) => <MedalIcon key={i} tier={tier} on={on} />)}
     </span>
+  );
+}
+
+export function SoundToggles() {
+  const [, redraw] = useState(0);
+  const flip = (key: 'music' | 'sfx') => {
+    change({ [key]: !settings()[key] });
+    refreshAudio();
+    sfx('tap');
+    redraw((n) => n + 1);
+  };
+  return (
+    <div className="toggles">
+      {([['music', '音楽'], ['sfx', '効果音']] as const).map(([key, label]) => (
+        <button key={key} role="switch" aria-checked={settings()[key]} onClick={() => flip(key)}>
+          {label} <b>{settings()[key] ? 'オン' : 'オフ'}</b>
+        </button>
+      ))}
+    </div>
   );
 }
 

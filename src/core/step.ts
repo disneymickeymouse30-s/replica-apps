@@ -68,7 +68,7 @@ export function step(s: State, down: boolean, c: Course): void {
   s.tick++;
   const pressed = down && !s.down;
   s.down = down;
-  if (timeLeft(s, c) <= 0) {
+  if (!c.practice && timeLeft(s, c) <= 0) {
     s.phase = 'failed';
     s.failReason = 'time';
     return;
@@ -94,7 +94,7 @@ export function step(s: State, down: boolean, c: Course): void {
   moveX(s, c);
   moveY(s, c);
   collect(s, c);
-  touchEnemies(s);
+  touchEnemies(s, c);
   if (s.phase === 'run' && !s.float) touchHazards(s, c);
   if (s.phase === 'run' && !s.float) {
     rememberSafe(s, c);
@@ -287,7 +287,7 @@ function defeat(s: State, i: number) {
   s.events.push({ type: 'stomp', x: e.x, y: e.y, gain });
 }
 
-function touchEnemies(s: State) {
+function touchEnemies(s: State, c: Course) {
   for (let i = 0; i < s.enemies.length; i++) {
     const e = s.enemies[i];
     if (!e.alive || i === s.hop || Math.abs(e.x - s.x) > K.HALF_W + K.ENEMY_HALF_W) continue;
@@ -300,35 +300,35 @@ function touchEnemies(s: State) {
       s.spin = 0;
       s.spun = false;
     } else if (s.invuln === 0 && s.hop < 0) {
-      hurt(s);
+      hurt(s, c);
       return;
     }
   }
 }
 
 function touchHazards(s: State, c: Course) {
-  if (s.y < -1.5) return hurt(s);
+  if (s.y < -1.5) return hurt(s, c);
   if (s.invuln > 0) return;
   const y = Math.floor(s.y + 0.15);
   for (const dx of [-0.2, 0.2])
-    if (tileAt(c, Math.floor(s.x + dx), y) === BRAMBLE && s.y - y < 0.6) return hurt(s);
+    if (tileAt(c, Math.floor(s.x + dx), y) === BRAMBLE && s.y - y < 0.6) return hurt(s, c);
   for (const m of c.movers) {
     if (m.kind !== 'gear') continue;
     const p = moverAt(m, s.tick);
     const gx = Math.max(s.x - K.HALF_W, Math.min(p.x, s.x + K.HALF_W)) - p.x;
     const gy = Math.max(s.y, Math.min(p.y, s.y + K.HEIGHT)) - p.y;
-    if (gx * gx + gy * gy < K.GEAR_HIT * K.GEAR_HIT) return hurt(s);
+    if (gx * gx + gy * gy < K.GEAR_HIT * K.GEAR_HIT) return hurt(s, c);
   }
 }
 
-function hurt(s: State) {
+function hurt(s: State, c: Course) {
   s.events.push({ type: 'hurt', x: s.x, y: s.y });
-  if (s.balloons === 0) {
+  if (!c.practice && s.balloons === 0) {
     s.phase = 'failed';
     s.failReason = 'hurt';
     return;
   }
-  s.balloons--;
+  if (!c.practice) s.balloons--;
   s.biscuits = Math.max(0, s.biscuits - K.HURT_COST);
   s.float = { fromX: s.x, fromY: Math.max(s.y, 0), t: 0 };
   Object.assign(s, { vy: 0, grounded: false, rising: false, climbTo: null, buffer: 0, coyote: 0, lift: -1, ...airborneReset });

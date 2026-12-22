@@ -33,6 +33,7 @@ export interface Course {
   id: string;
   version: number;
   theme: Theme;
+  practice?: boolean; // 時間も風船も減らない
   tier: Tier;
   timeLimit: number;
   w: number;
@@ -49,7 +50,7 @@ export function tileAt(c: Course, x: number, y: number): number {
   return x < 0 || y < 0 || x >= c.w || y >= c.h ? EMPTY : c.grid[y * c.w + x];
 }
 
-type Meta = { id: string; version: number; theme: Theme; timeLimit: number; goalDx: number };
+type Meta = { id: string; version: number; theme: Theme; timeLimit: number; goalDx: number; practice?: boolean };
 
 /** 左から順に地形を足していく。dx は直前の地面の左端から、h はその地面からの高さ。 */
 export class CourseBuilder {

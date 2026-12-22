@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { music, sfx, startAudio } from './audio/audio.ts';
 import type { Tier } from './core/course.ts';
 import { COURSES } from './courses/index.ts';
+import { PRACTICE } from './courses/practice.ts';
+import { startOffline } from './offline.ts';
 import { isOpen, maxTier } from './progress/save.ts';
 import { Courses } from './screens/Courses.tsx';
 import { Home } from './screens/Home.tsx';
@@ -18,7 +21,10 @@ function App() {
     addEventListener('hashchange', sync);
     return () => removeEventListener('hashchange', sync);
   }, []);
-  const go = (hash: string) => { location.hash = hash; setRoute(hash); };
+  const go = (hash: string) => { sfx('tap'); location.hash = hash; setRoute(hash); };
+  const inPlay = /^(play|demo|practice)/.test(route);
+  useEffect(() => { if (!inPlay) music('menu'); }, [inPlay]);
+  if (route === 'practice') return <Play info={PRACTICE} tier={1} demo={false} go={go} />;
   if (route === 'courses') return <Courses go={go} />;
   const m = /^(play|demo)-(1-[1-4])-([123])$/.exec(route);
   if (m) {
@@ -30,4 +36,6 @@ function App() {
   return <Home go={go} />;
 }
 
+startAudio();
+startOffline();
 createRoot(document.getElementById('root')!).render(<App />);

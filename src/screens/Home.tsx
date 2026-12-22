@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
+import { load } from '../progress/save.ts';
+import { settings } from '../progress/settings.ts';
 import { drawPug } from '../render/pug.ts';
+import { SoundToggles } from './ui.tsx';
 
 export function Home({ go }: { go: (hash: string) => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -25,7 +28,8 @@ export function Home({ go }: { go: (hash: string) => void }) {
       <h1>ぽてぽてパグ</h1>
       <p>指1本で、おうちまでおさんぽダッシュ。</p>
       <div className="stack">
-        <button className="main" onClick={() => go('courses')}>おさんぽに出る</button>
+        <button className="main" onClick={() => go(settings().practiced || load().courses['1-1'] ? 'courses' : 'practice')}>おさんぽに出る</button>
+        <SoundToggles />
       </div>
       <small>試作版・名前は仮です</small>
     </main>

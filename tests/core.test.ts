@@ -5,6 +5,7 @@ import { replayInput } from '../src/core/replay.ts';
 import { bonusFor, medalCount, newState, step, type State } from '../src/core/step.ts';
 import { moverAt, TIERS } from '../src/core/course.ts';
 import { COURSES } from '../src/courses/index.ts';
+import { PRACTICE } from '../src/courses/practice.ts';
 import replays from '../src/courses/replays.json';
 
 const meta = { id: 't', version: 1, theme: 'meadow' as const, timeLimit: 20, goalDx: 55 };
@@ -140,3 +141,35 @@ describe.each(COURSES)('コース $id', ({ id, build }) => {
 });
 
 it('高く通るほどボーナスが大きい', () => expect([0, 1, 2.5, 4].map(bonusFor)).toEqual([0, 5, 10, 20]));
+
+describe('練習', () => {
+  const c = PRACTICE.build(1);
+  it('操作しなくても失敗にならず、風船も減らない', () => {
+    const { s } = play(c, () => false, (s) => s.tick > 120 * 100);
+    expect(s.phase).toBe('run');
+    expect(s.balloons).toBe(K.START_BALLOONS);
+    expect(s.x).toBeLessThan(28);
+  });
+  it('教えたい動きをすべて使って終えられる', () => {
+    const { s, seen } = play(c, replayInput(replays['practice-1']));
+    expect(s.phase).toBe('cleared');
+    for (const move of ['jump', 'kick', 'spin', 'hop']) expect(seen).toContain(move);
+  });
+  it('長押しなし、壁キックなし、スピンなしでは、それぞれの場所を越えられない', () => {
+    const stuck = (input: (t: number, s: State) => boolean, startX: number, startY: number) => {
+      const s = newState(c);
+      s.x = s.safeX = startX; s.y = s.safeY = startY;
+      let far = 0;
+      while (s.tick < 120 * 40) { step(s, input(s.tick, s), c); far = Math.max(far, s.x); }
+      return far;
+    };
+    expect(stuck((t) => t % 40 < 6, 47, 3)).toBeLessThan(54); // 短いタップだけ
+    for (let j = 0; j < 80; j += 2) { // 1回跳ぶだけ。タイミングを変えて全部試す
+      const s = newState(c);
+      s.x = s.safeX = 114; s.y = s.safeY = 3;
+      while (!s.float && s.x < 128) step(s, s.tick >= j && s.tick < j + 48, c);
+      expect(s.float).not.toBeNull();
+    }
+    expect(stuck((_, s) => s.grounded || (s.rising && s.dir === 1), 86, 3)).toBeLessThan(98); // 壁で押さない
+  });
+});
