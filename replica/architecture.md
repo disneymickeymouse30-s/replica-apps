@@ -1,4 +1,4 @@
-# Architecture: ぽてぽてパグ（仮称） (a rebuild of スーパーマリオ ラン's core features)
+# Architecture: ぽてぽてさきち (a rebuild of スーパーマリオ ラン's core features)
 
 Date: 2026-12-22
 Platform: Web（スマホ縦画面を基準、PCはスペースキーとクリック）

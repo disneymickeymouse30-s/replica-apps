@@ -25,13 +25,13 @@ export function Home({ go }: { go: (hash: string) => void }) {
   return (
     <main className="home">
       <canvas ref={ref} role="img" aria-label="青いスカーフを巻いて走るパグの、さきち" />
-      <h1>ぽてぽてパグ</h1>
+      <h1>ぽてぽてさきち</h1>
       <p>パグの「さきち」と、指1本でおさんぽダッシュ。</p>
       <div className="stack">
         <button className="main" onClick={() => go(settings().practiced || load().courses['1-1'] ? 'courses' : 'practice')}>おさんぽに出る</button>
         <SoundToggles />
       </div>
-      <small>試作版・ゲーム名は仮です</small>
+      <small>試作版</small>
     </main>
   );
 }
