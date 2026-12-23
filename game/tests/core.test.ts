@@ -52,7 +52,7 @@ describe('自動の動き', () => {
     expect(wall.x).toBeLessThan(10);
   });
   it('小さい敵は無傷で越え、その間に押すと倒す', () => {
-    const c = flat().robo(20).build(meta)(1);
+    const c = flat().frenchie(20).build(meta)(1);
     const auto = play(c, () => false);
     expect(auto.s.balloons).toBe(K.START_BALLOONS);
     expect(auto.s.enemies[0].alive).toBe(true);

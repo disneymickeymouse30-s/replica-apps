@@ -85,7 +85,7 @@ export function playSound(ctx: Ctx, out: AudioNode, sound: Sound, at: number, n 
     case 'climb': return t({ from: 200, to: 280, len: 0.06, gain: 0.16 });
     case 'biscuit': return t({ from: hz(84 + [0, 2, 4, 7, 9, 12][Math.min(n, 5)]), len: 0.12, gain: 0.16 });
     case 'medal': return run([72, 76, 79, 84].map((m) => m + n), 0.07, { type: 'triangle', len: 0.3, gain: 0.24 });
-    case 'stomp': t({ type: 'square', from: 240, to: 90, len: 0.14, gain: 0.14 }); return noise(ctx, out, at, 0.08, 0.3, 1400);
+    case 'stomp': t({ type: 'triangle', from: 260, to: 620, len: 0.13, gain: 0.2 }); return t({ type: 'triangle', from: 780, to: 1040, len: 0.1, gain: 0.12 }, 0.1);
     case 'hurt': // 「くぅん」と下がる声
       t({ type: 'triangle', from: 760, to: 420, len: 0.2, gain: 0.3 });
       return t({ type: 'triangle', from: 620, to: 330, len: 0.26, gain: 0.24 }, 0.16);

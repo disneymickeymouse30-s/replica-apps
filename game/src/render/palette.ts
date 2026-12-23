@@ -11,7 +11,7 @@ export const P = {
   medal: '#f27a9b', medalEdge: '#b8385f', medalPaw: '#fff3f0',
   mask: '#4a3636',
   white: '#ffffff', tongue: '#f58a93', scarf: '#2f8f9d', scarfDark: '#1f6b78',
-  robo: '#dfe6ee', roboDark: '#6b7a90', roboEye: '#e4574c', shadow: 'rgba(60,30,40,.18)',
+  shadow: 'rgba(60,30,40,.18)',
   balloon: '#f2b134', balloonDark: '#c98517', string: '#6d4a4a', roof: '#d9574e', wall: '#fbe3bd', ink: '#4a2f38',
 } as const;
 

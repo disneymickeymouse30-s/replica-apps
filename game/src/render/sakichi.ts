@@ -14,7 +14,7 @@ export interface SakichiPose {
 
 type Ctx = CanvasRenderingContext2D;
 
-function shape(g: Ctx, fill: string, path: () => void, line = 0.04) {
+export function shape(g: Ctx, fill: string, path: () => void, line = 0.04) {
   g.beginPath();
   path();
   g.fillStyle = fill;
@@ -25,7 +25,7 @@ function shape(g: Ctx, fill: string, path: () => void, line = 0.04) {
   g.lineJoin = g.lineCap = 'round';
   g.stroke();
 }
-const oval = (g: Ctx, x: number, y: number, rx: number, ry: number, rot = 0) => () => g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+export const oval = (g: Ctx, x: number, y: number, rx: number, ry: number, rot = 0) => () => g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
 
 interface HeadPose {
   turn: number; // 顔を右へ寄せる量

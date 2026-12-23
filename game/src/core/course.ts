@@ -124,7 +124,7 @@ export class CourseBuilder {
     this.medals[tier].push([this.x0 + dx + 0.5, this.top + h + 0.5]);
     return this;
   }
-  robo(...dxs: number[]) {
+  frenchie(...dxs: number[]) {
     for (const dx of dxs) this.enemies.push([this.x0 + dx + 0.5, this.top]);
     return this;
   }

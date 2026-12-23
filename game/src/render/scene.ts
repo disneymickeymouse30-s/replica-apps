@@ -2,6 +2,7 @@ import * as K from '../core/constants.ts';
 import { BISCUIT, BRAMBLE, moverAt, PLANK, SOLID, tileAt, type Course, type Theme, type Tier } from '../core/course.ts';
 import type { State } from '../core/step.ts';
 import { GEAR, LIFT, P, SCENERY, TIER_COLOR, type Scenery } from './palette.ts';
+import { drawFrenchie } from './frenchie.ts';
 import { drawRunner } from './sakichi.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -156,32 +157,6 @@ function terrain(g: Ctx, P: Scenery, c: Course, x: number, y: number, sy: number
   g.fillRect(x + 0.62, sy + 0.27, 0.3, 0.05);
 }
 
-function robo(g: Ctx, x: number, sy: number, dir: number, t: number) {
-  g.save();
-  g.translate(x, sy);
-  g.scale(dir, 1);
-  circle(g, -0.22, -0.08, 0.08, P.roboDark);
-  circle(g, 0.22, -0.08, 0.08, P.roboDark);
-  g.fillStyle = P.robo;
-  g.beginPath();
-  g.roundRect(-0.46, -0.56, 0.92, 0.46, [0.3, 0.3, 0.1, 0.1]);
-  g.fill();
-  g.fillStyle = P.roboDark;
-  g.fillRect(-0.46, -0.24, 0.92, 0.09);
-  circle(g, 0.2, -0.39, 0.09, P.white);
-  circle(g, 0.22, -0.38, 0.05, P.roboEye);
-  g.strokeStyle = P.roboDark;
-  g.lineWidth = 0.05;
-  g.beginPath();
-  g.moveTo(0.08, -0.53);
-  g.lineTo(0.32, -0.46);
-  g.moveTo(-0.2, -0.55);
-  g.lineTo(-0.2, -0.72);
-  g.stroke();
-  circle(g, -0.2, -0.75, 0.06, Math.sin(t * 9) > 0 ? P.roboEye : P.roboDark);
-  g.restore();
-}
-
 export interface View { cssW: number; cssH: number; dpr: number }
 
 export function drawScene(g: Ctx, v: View, c: Course, s: State, px: number, py: number, t: number, pops: Pop[]) {
@@ -292,7 +267,14 @@ export function drawScene(g: Ctx, v: View, c: Course, s: State, px: number, py: 
       for (let i = 0.5; i < m.w; i++) circle(g, p.x + i, Y(p.y) + 0.15, 0.06, LIFT.dot);
     }
   }
-  for (const e of s.enemies) if (e.alive && e.x > x0 && e.x < x1) robo(g, e.x, Y(e.y), e.dir, t);
+  for (const e of s.enemies) {
+    if (e.x < x0 || e.x > x1) continue;
+    g.save();
+    g.translate(e.x, Y(e.y));
+    g.scale(e.dir, 1);
+    drawFrenchie(g, t + e.x, !e.alive);
+    g.restore();
+  }
 
   // さきち
   const floating = s.float !== null;

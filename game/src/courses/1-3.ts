@@ -12,7 +12,7 @@ export const course13 = new CourseBuilder()
   .gap(16).plank(1, 1, 2).plank(6, 2, 2).plank(11, 3, 3).biscuits(6, 2, 2).medal(2, 9, 5)
   .ground(10, 6).biscuits(3, 0, 4)
   // 左右に動く足場
-  .gap(12).lift(2, -1, 3, [5, 0], 3.4).medal(1, 7, 2).medal(3, 9, 3).ground(16, 4).robo(8, 11).medal(2, 10, 5)
+  .gap(12).lift(2, -1, 3, [5, 0], 3.4).medal(1, 7, 2).medal(3, 9, 3).ground(16, 4).frenchie(8, 11).medal(2, 10, 5)
   // スピンの連続
   .gap(6).medal(1, 3, 4).ground(6).gap(6).medal(2, 4, 4).ground(6).gap(7).medal(3, 4, 4).ground(12, 3).biscuits(4, 0, 4)
   // 互い違いに動く2枚
