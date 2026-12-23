@@ -6,11 +6,26 @@ button.main { background: var(--brand); color: var(--brand-ink); }
 button:disabled { opacity: .5; }
 button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-.home { min-height: 100%; height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4); padding: var(--s5); text-align: center; background: linear-gradient(var(--sky-top), var(--sky-bottom)); }
-.home h1 { font-size: var(--t-hero); line-height: 1.1; }
-.home canvas { width: var(--hero); height: var(--hero); max-width: 80vw; }
-.home .stack { width: min(var(--card), 100%); }
-.home small { font-size: var(--t-small); color: var(--ink-soft); }
+/* 上から、ロゴ、さきち、メニュー。横長の画面では左にさきち、右にロゴとメニュー */
+.home { position: relative; height: 100%; min-height: 480px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; padding: max(var(--s5), env(safe-area-inset-top)) var(--s4) max(var(--s4), env(safe-area-inset-bottom)); text-align: center; }
+.home > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home > :not(canvas) { position: relative; }
+.home h1 { font: 900 var(--t-logo)/1.12 var(--font); color: var(--paper); paint-order: stroke fill; -webkit-text-stroke: var(--logo-line) var(--logo-edge); filter: drop-shadow(0 var(--s1) 0 var(--logo-shadow)); }
+.home .word { display: block; }
+.home .word + .word { color: var(--logo-accent); font-size: 1.25em; }
+.home .word span { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -6%; rotate: 2deg; } }
+.home .stage { width: 100%; max-width: 560px; height: 100%; padding: 0; background: none; border-radius: var(--r-card); }
+.home .menu { width: min(var(--card), 100%); display: grid; gap: var(--s3); padding-top: var(--s3); }
+.home .menu .main { min-height: calc(var(--tap) + var(--s3)); font-size: var(--t-hud); background: var(--logo-edge); box-shadow: 0 var(--s1) 0 var(--logo-shadow); }
+.home .menu .main:active { translate: 0 var(--s1); box-shadow: none; }
+.home small { font-size: var(--t-small); font-weight: 700; color: var(--ink); justify-self: center; padding: 0 var(--s3); border-radius: var(--r-pill); background: var(--paper); }
+@media (orientation: landscape) and (max-height: 620px) {
+  .home { min-height: 0; grid-template: 1fr auto / 1fr 1fr; column-gap: var(--s5); }
+  .home h1 { grid-area: 1 / 2; align-self: center; }
+  .home .stage { grid-area: 1 / 1 / 3 / 2; }
+  .home .menu { grid-area: 2 / 2; }
+}
 
 .stack { display: flex; flex-direction: column; gap: var(--s3); }
 .play { position: relative; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -44,7 +59,7 @@ svg.on.t3 { fill: var(--tier-3); }
 .card dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .card .total { font-size: var(--t-hud); font-weight: 700; padding-top: var(--s2); border-top: 2px dashed var(--paper-shade); }
 @media (min-width: 700px) { .hud > button:not(.skip) { order: 9; } }
-@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hint, .home .word span { animation: none; } }
 
 .courses { height: 100%; overflow: auto; padding: max(var(--s5), env(safe-area-inset-top)) var(--s4) var(--s6); background: linear-gradient(var(--sky-top), var(--sky-bottom)); }
 .courses header { max-width: 1000px; margin: 0 auto var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }

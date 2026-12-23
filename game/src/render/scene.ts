@@ -2,7 +2,7 @@ import * as K from '../core/constants.ts';
 import { BISCUIT, BRAMBLE, moverAt, PLANK, SOLID, tileAt, type Course, type Theme, type Tier } from '../core/course.ts';
 import type { State } from '../core/step.ts';
 import { GEAR, LIFT, P, SCENERY, TIER_COLOR, type Scenery } from './palette.ts';
-import { drawPug } from './pug.ts';
+import { drawRunner } from './sakichi.ts';
 
 type Ctx = CanvasRenderingContext2D;
 export interface Pop { x: number; y: number; text: string; age: number }
@@ -294,7 +294,7 @@ export function drawScene(g: Ctx, v: View, c: Course, s: State, px: number, py: 
   }
   for (const e of s.enemies) if (e.alive && e.x > x0 && e.x < x1) robo(g, e.x, Y(e.y), e.dir, t);
 
-  // パグ
+  // さきち
   const floating = s.float !== null;
   const blink = s.invuln > 0 && Math.floor(t * 12) % 2 === 0;
   g.save();
@@ -314,7 +314,7 @@ export function drawScene(g: Ctx, v: View, c: Course, s: State, px: number, py: 
     g.rotate((1 - s.spin / K.SPIN_TICKS) * Math.PI * 2);
     g.translate(0, 0.6);
   }
-  drawPug(g, {
+  drawRunner(g, {
     phase: px * 2.6, air,
     mood: floating || s.phase === 'failed' ? 'worried' : s.phase === 'cleared' ? 'happy' : 'run',
   });
